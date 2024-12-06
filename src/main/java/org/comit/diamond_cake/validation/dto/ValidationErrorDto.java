@@ -17,13 +17,16 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-@Schema(name = "ValidationError", description = "Описание ошибки валидации")
+@Schema(name = "ValidationError", description = "Description of the validation error")
 public class ValidationErrorDto {
 
-    @Schema(description = "название поля, в котором возникла ошибка", example = "price")
+    @Schema(description = "The name of the field where the error occurred")
     private String field;
-    @Schema(description = "значение, которое ввел пользовать и которое было отвергнуто сервером", example = "1000.0")
+
+    @Schema(description = "The value entered by the user which was rejected by the server")
     private String rejectedValue;
-    @Schema(description = "сообщение, которое мы должны показать пользователю", example = "must be less than or equal to 200")
+
+    @Schema(description = "The message that should be shown to the user")
     private String message;
 }
+

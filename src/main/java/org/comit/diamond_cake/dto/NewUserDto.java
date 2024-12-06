@@ -20,16 +20,17 @@ import lombok.NoArgsConstructor;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
-@Schema(name = "NewUser", description = "Данные для регистрации")
+@Schema(name = "NewUser", description = "Registration data")
 public class NewUserDto {
 
     @Email
     @NotNull
-    @Schema(description = "Email пользователя", example = "user@mail.com")
+    @Schema(description = "User's email", example = "user@mail.com")
     private String email;
 
     @NotNull
-    @Pattern(regexp = "^(?=.*[A-Za-z])(?=.*\\d)(?=.*[@#$%^&+=!])(?=\\S+$).{8,}$")
-    @Schema(description = "Пароль пользователя", example = "Kalambur17")
+    @Pattern(regexp = "^(?=.*[A-Za-z])(?=.*\\d)(?=\\S+$).{8,}$")
+    @Schema(description = "User's password", example = "Kalambur17")
     private String password;
 }
+

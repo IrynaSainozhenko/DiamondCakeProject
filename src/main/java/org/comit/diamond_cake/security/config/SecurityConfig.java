@@ -38,6 +38,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/swagger-ui/**", "/v3/api-docs/**", "/swagger-ui.html").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/users/register/**").permitAll()
+                        .requestMatchers("/api/cakes", "/api/cakes/{cake-id}").permitAll()
                         .requestMatchers("/api/**").authenticated()
                 )
                 .exceptionHandling(exceptionHandling -> exceptionHandling

@@ -34,18 +34,19 @@ public class OpenApiDocumentation {
                 new Operation()
                         .addTagsItem("Authentication")
                         .responses(new ApiResponses()
-                                .addApiResponse("200", new ApiResponse().description("Успешный выход"))));
+                                .addApiResponse("200", new ApiResponse().description("Successful logout"))));
     }
+
     public static PathItem buildLoginPathItem() {
         return new PathItem().post(
                 new Operation()
                         .addTagsItem("Authentication")
                         .requestBody(buildLoginRequestBody())
-                        .description("Вход в приложение по username и password")
+                        .description("Login to the application using username and password")
                         .responses(new ApiResponses()
                                 .addApiResponse("200",
                                         new ApiResponse()
-                                                .description("Успешная аутентификация")
+                                                .description("Successful authentication")
                                                 .content(new Content().addMediaType("application/json",
                                                         new MediaType().schema(new Schema<>().$ref("StandardResponseDto"))))
                                                 .headers(
@@ -53,10 +54,10 @@ public class OpenApiDocumentation {
                                                                 .singletonMap("Set-Cookie",
                                                                         new Header()
                                                                                 .example("JSESSIONID=1234")
-                                                                                .description("Идентификатор сессии"))))
+                                                                                .description("Session identifier"))))
                                 .addApiResponse("401",
                                         new ApiResponse()
-                                                .description("Неверный логин или пароль")
+                                                .description("Invalid username or password")
                                                 .content(new Content()
                                                         .addMediaType("application/json",
                                                                 new MediaType()
@@ -79,7 +80,7 @@ public class OpenApiDocumentation {
     public static Schema<?> emailAndPassword() {
         return new Schema<>()
                 .type("object")
-                .description("Email и пароль пользователя")
+                .description("User's email and password")
                 .addProperty("username", new Schema<>().type("string"))
                 .addProperty("password", new Schema<>().type("string"));
     }

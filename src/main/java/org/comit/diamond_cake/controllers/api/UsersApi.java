@@ -26,18 +26,18 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/users")
 public interface UsersApi {
 
-    @Operation(summary = "Регистрация пользователя", description = "Доступно всем. По умолчанию роль - USER")
+    @Operation(summary = "User Registration", description = "Accessible to everyone. Default role is USER")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "201",
-                    description = "Пользователь зарегистрирован",
+                    description = "User registered successfully",
                     content = @Content(mediaType = "application/json",
                             schema = @Schema(implementation = UserDto.class))),
             @ApiResponse(responseCode = "400",
-                    description = "Ошибка валидации",
+                    description = "Validation error",
                     content = @Content(mediaType = "application/json",
                             schema = @Schema(implementation = ValidationErrorsDto.class))),
             @ApiResponse(responseCode = "409",
-                    description = "Пользователь с таким email уже есть",
+                    description = "User with this email already exists",
                     content = @Content(mediaType = "application/json",
                             schema = @Schema(implementation = StandardResponseDto.class))),
     })

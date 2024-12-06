@@ -90,6 +90,9 @@ public interface CakesApi {
                     description = "Validation error",
                     content = @Content(mediaType = "application/json",
                             schema = @Schema(implementation = ValidationErrorsDto.class))),
+            @ApiResponse(responseCode = "403", description = "Access is forbidden",
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = StandardResponseDto.class))),
             @ApiResponse(responseCode = "404",
                     description = "Cake not found",
                     content = @Content(mediaType = "application/json",
@@ -109,6 +112,9 @@ public interface CakesApi {
                     description = "Validation error",
                     content = @Content(mediaType = "application/json",
                             schema = @Schema(implementation = ValidationErrorsDto.class))),
+            @ApiResponse(responseCode = "403", description = "Access is forbidden",
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = StandardResponseDto.class))),
             @ApiResponse(responseCode = "404",
                     description = "Cake not found",
                     content = @Content(mediaType = "application/json",
@@ -116,6 +122,7 @@ public interface CakesApi {
     })
     @PreAuthorize("hasAnyAuthority('ADMIN')")
     @DeleteMapping("/{cake-id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
     CakeDto deleteCake(@PathVariable("cake-id") Long cakeId);
 }
 

@@ -21,27 +21,27 @@ import java.util.stream.Collectors;
 
 
 
-    @Data
-    @AllArgsConstructor
-    @NoArgsConstructor
-    @Builder
-    @Schema(name = "User", description = "Данные пользователя")
-    public class UserDto {
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
+@Schema(name = "User", description = "User data")
+public class UserDto {
 
-        @Schema(description = "идентификатор пользователя", example = "1")
-        private Long id;
+    @Schema(description = "User identifier", example = "1")
+    private Long id;
 
-        @Schema(description = "имя пользователя", example = "Dmytro")
-        private String firstName;
+    @Schema(description = "User's first name", example = "Dmytro")
+    private String firstName;
 
-        @Schema(description = "фамилия пользователя", example = "Didenko")
-        private String lastName;
+    @Schema(description = "User's last name", example = "Didenko")
+    private String lastName;
 
-        @Schema(description = "Email пользователя", example = "user@mail.com")
-        private String email;
+    @Schema(description = "User's email", example = "user@mail.com")
+    private String email;
 
-        @Schema(description = "Роль пользователя", example = "USER")
-        private String role;
+    @Schema(description = "User role", example = "USER")
+    private String role;
 
         public static UserDto from(User user) {
             return UserDto.builder()
